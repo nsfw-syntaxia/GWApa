@@ -192,6 +192,89 @@
         "start": "13:00",
         "end": "14:30"
       }
-    ]
+    ],
+    "decks": [
+      {
+        "name": "Sample deck",
+        "cards": [
+          {
+            "front": "What is a made-up question?",
+            "back": "A made-up answer",
+            "known": false
+          },
+          {
+            "front": "Second sample card",
+            "back": "Second answer",
+            "known": true
+          }
+        ]
+      },
+      {
+        "name": "Pretend formulas",
+        "cards": [
+          {
+            "front": "Example",
+            "back": "Answer",
+            "known": true
+          }
+        ]
+      }
+    ],
+    "earned": [
+      "bunny",
+      "cherries",
+      "strawberry",
+      "teacup",
+      "rose",
+      "swan",
+      "bear",
+      "kitten",
+      "cupcake",
+      "daisy",
+      "letter",
+      "locket",
+      "bunny",
+      "cherries"
+    ],
+    "page": [
+      {
+        "name": "bunny",
+        "x": 24,
+        "y": 62
+      },
+      {
+        "name": "cherries",
+        "x": 70,
+        "y": 26
+      },
+      {
+        "name": "teacup",
+        "x": 50,
+        "y": 74
+      },
+      {
+        "name": "rose",
+        "x": 22,
+        "y": 24
+      },
+      {
+        "name": "bear",
+        "x": 76,
+        "y": 68
+      },
+      {
+        "name": "daisy",
+        "x": 48,
+        "y": 36
+      }
+    ],
+    "timer": {
+      "focus": 25,
+      "rest": 5,
+      "phase": "focus",
+      "endsAt": null,
+      "left": null,
+      "done": 3
+    }
   }
 }
