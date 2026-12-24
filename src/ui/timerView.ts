@@ -30,8 +30,11 @@ export function timerView(app: App): Node[] {
   const main = iconButton("play", "Start", { class: "main", "data-key": "timer-go" });
   const t = () => store.data.timer;
 
+  const finished = t().done;
   const update = () => {
     const timer = t();
+    // a session just ended: redraw so the new sticker shows in the book below
+    if (timer.done !== finished) return app.render();
     const left = remaining(timer, Date.now());
     const share = left / duration(timer);
     const fill = timer.phase === "focus" ? share : 1 - share;
@@ -84,8 +87,8 @@ export function timerView(app: App): Node[] {
       h(
         "div",
         { class: "actions center" },
-        main,
         iconButton("again", "Reset", { onclick: () => reset({}) }),
+        main,
         iconButton("skip", "Skip", { onclick: () => reset({ phase: t().phase === "focus" ? "break" : "focus" }) }),
       ),
       h("div", { class: "grid" }, minutes("Focus minutes", "focus", 180), minutes("Break minutes", "rest", 60)),

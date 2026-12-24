@@ -1,4 +1,4 @@
-/* Study space: timer, to-do, schedule, flashcards, sounds, sticker book. */
+/* Study space: timer, to-do, schedule, flashcards, sounds. The sticker book sits under the timer. */
 import { DAYS, dueLabel } from "../study/model";
 import { store } from "../study/store";
 import { bookView } from "./book";
@@ -13,12 +13,12 @@ import { subnav } from "./subnav";
 import { timerView } from "./timerView";
 import { weekView } from "./weekView";
 
-const SECTIONS = [["timer", "Timer"], ["todo", "To-do"], ["schedule", "Schedule"], ["cards", "Flashcards"], ["sounds", "Sounds"], ["book", "Stickers"]] as const;
+const SECTIONS = [["timer", "Timer"], ["todo", "To-do"], ["schedule", "Schedule"], ["cards", "Flashcards"], ["sounds", "Sounds"]] as const;
 type Section = (typeof SECTIONS)[number][0];
 let section: Section = "timer";
 
 export function studyView(app: App): Node[] {
-  const draw: Record<Section, (app: App) => Node[]> = { timer: timerView, todo: todoView, schedule: scheduleView, cards: cardsView, sounds: soundsView, book: bookView };
+  const draw: Record<Section, (app: App) => Node[]> = { timer: (a) => [...timerView(a), ...bookView(a)], todo: todoView, schedule: scheduleView, cards: cardsView, sounds: soundsView };
   return [
     subnav("Study space", SECTIONS, section, (id) => {
       section = id;
