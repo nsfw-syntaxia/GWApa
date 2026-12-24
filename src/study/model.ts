@@ -6,7 +6,13 @@ export const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Sa
 
 export interface Todo { text: string; due: string; done: boolean; exam?: boolean }
 export interface ClassTime { code: string; room: string; day: number; start: string; end: string }
-export interface Flashcard { front: string; back: string; known: boolean }
+export interface Flashcard {
+  front: string;
+  back: string;
+  known: boolean;
+  /** how many times it has been marked wrong */
+  misses?: number;
+}
 export interface Deck { name: string; cards: Flashcard[] }
 export interface Placed { name: Sticker; x: number; y: number }
 export interface Timer {
@@ -57,7 +63,7 @@ export function parseExtras(value: unknown): Extras {
   return {
     todos: list(o.todos).map((x) => ({ text: text(x.text), due: /^\d{4}-\d{2}-\d{2}$/.test(text(x.due)) ? text(x.due) : "", done: x.done === true, ...(x.exam === true && { exam: true }) })),
     classes: list(o.classes).map((x) => ({ code: text(x.code, 40), room: text(x.room, 40), day: Math.floor(num(x.day, 0, 0, 6)), start: time(x.start), end: time(x.end) })),
-    decks: list(o.decks).map((x) => ({ name: text(x.name, 80), cards: list(x.cards).map((c) => ({ front: text(c.front), back: text(c.back), known: c.known === true })) })),
+    decks: list(o.decks).map((x) => ({ name: text(x.name, 80), cards: list(x.cards).map((c) => ({ front: text(c.front), back: text(c.back), known: c.known === true, ...(num(c.misses, 0, 0, 1e6) > 0 && { misses: num(c.misses, 0, 0, 1e6) }) })) })),
     earned: (Array.isArray(o.earned) ? o.earned : []).filter(isSticker).slice(0, 2000),
     page: list(o.page).flatMap((p) => (isSticker(p.name) ? [{ name: p.name, x: num(p.x, 50, 0, 100), y: num(p.y, 50, 0, 100) }] : [])),
     timer: {
@@ -107,7 +113,7 @@ export function dueLabel(due: string, today: Date): string {
   return n === -1 ? "1 day late" : `${-n} days late`;
 }
 
-/** The closest exam that is still ahead (today counts). */
-export function nextExam(todos: readonly Todo[], today: Date): Todo | undefined {
-  return todos.filter((t) => t.exam && !t.done && t.due && daysUntil(t.due, today) >= 0).sort((a, b) => a.due.localeCompare(b.due))[0];
+/** Every exam still ahead (today counts), soonest first. */
+export function upcomingExams(todos: readonly Todo[], today: Date): Todo[] {
+  return todos.filter((t) => t.exam && !t.done && t.due && daysUntil(t.due, today) >= 0).sort((a, b) => a.due.localeCompare(b.due));
 }

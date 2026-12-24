@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { daysUntil, dueLabel, emptyExtras, finishIfDue, hasExtras, parseExtras, remaining, nextExam } from "../src/study/model";
+import { daysUntil, dueLabel, emptyExtras, finishIfDue, hasExtras, parseExtras, remaining, upcomingExams } from "../src/study/model";
 
 /* All values here are made up. */
 describe("exam countdown", () => {
@@ -8,9 +8,9 @@ describe("exam countdown", () => {
 
   it("picks the nearest exam that is still ahead", () => {
     const list = [todo("2026-12-30"), todo("2026-12-23"), todo("2026-12-25", { exam: false }), todo("2026-12-26", { done: true }), todo("2026-12-28")];
-    expect(nextExam(list, today)?.due).toBe("2026-12-28");
-    expect(nextExam([todo("2026-12-24")], today)?.due).toBe("2026-12-24");
-    expect(nextExam([todo(""), todo("2026-12-01")], today)).toBeUndefined();
+    expect(upcomingExams(list, today)[0]?.due).toBe("2026-12-28");
+    expect(upcomingExams([todo("2026-12-24")], today)[0]?.due).toBe("2026-12-24");
+    expect(upcomingExams([todo(""), todo("2026-12-01")], today)).toEqual([]);
   });
 
   it("keeps the exam mark through a backup", () => {
@@ -58,5 +58,13 @@ describe("deadlines", () => {
     expect(dueLabel("2030-01-30", today)).toBe("due today");
     expect(dueLabel("2030-01-28", today)).toBe("2 days late");
     expect(dueLabel("", today)).toBe("no deadline");
+  });
+});
+
+describe("flashcard misses", () => {
+  it("keeps a miss count through a backup and drops junk", () => {
+    const e = parseExtras({ decks: [{ name: "d", cards: [{ front: "a", back: "b", misses: 2 }, { front: "c", back: "d", misses: "lots" }] }] });
+    expect(e.decks[0]!.cards[0]!.misses).toBe(2);
+    expect(e.decks[0]!.cards[1]!.misses).toBeUndefined();
   });
 });
