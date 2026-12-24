@@ -71,6 +71,17 @@ button.event, button.event:hover { background: var(--tint); }
 .toast { pointer-events: none; position: fixed; z-index: 20; left: 50%; bottom: 18px; transform: translateX(-50%); width: min(360px, calc(100vw - 24px)); padding: 12px 16px; text-align: center; font-weight: 700; background: var(--ivory); border: 1px solid var(--line-strong); border-radius: 18px; box-shadow: var(--shadow); }
 
 /* flashcards, sounds */
+.tally { margin: 14px 0 0; font-weight: 700; font-size: 13px; color: var(--wine); }
+.results { display: flex; flex-direction: column; align-items: center; margin-top: 26px; }
+.medal { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 138px; height: 138px; border-radius: 50%; background: var(--blush); border: 3px solid var(--wine); outline: 3px dotted var(--satin); outline-offset: 7px; color: var(--wine); }
+.medal b { font: 600 42px/1.1 var(--serif); }
+.medal small { font: 22px/1 "Parisienne", cursive; }
+.medal .sticker { position: absolute; right: -14px; bottom: -6px; left: auto; top: auto; width: 46px; height: 46px; }
+.cheer { max-width: 300px; margin: 22px 0 0; font-weight: 600; }
+.results h3 { margin: 20px 0 10px; }
+.review { display: grid; gap: 8px; width: 100%; max-width: 420px; margin: 0; padding: 0; list-style: none; }
+.review li { display: flex; flex-direction: column; gap: 2px; padding: 12px 16px; background: #fff; border: 1.5px dashed var(--satin-light); border-radius: 16px; overflow-wrap: anywhere; }
+.plain small.misses { font-weight: 700; color: var(--rose); }
 .decks { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; margin: 12px 0; }
 button.deck { flex-direction: column; gap: 2px; min-height: 72px; padding: 10px; border-radius: 18px; overflow-wrap: anywhere; }
 button.deck small { font-weight: 500; }
@@ -162,10 +173,17 @@ button.cell.clash.picked { background: #f19aab; }
 .weave { position: relative; height: 38px; background: repeating-linear-gradient(90deg, #d9ad78 0 8px, #c3935c 8px 16px); border: 2px solid var(--wine); border-radius: 4px 4px 22px 22px; }
 .trail { display: block; width: min(100%, 390px); height: auto; margin: auto; aspect-ratio: 1; touch-action: none; border: 1px solid var(--line-strong); border-radius: 16px; }
 .dpad { display: grid; grid-template-columns: repeat(3, 52px); justify-content: center; gap: 6px; margin-top: 10px; }
-.dpad .up { grid-column: 2; }
-.dpad .left { grid-column: 1; }
-.dpad .right { grid-column: 3; }
-.dpad .down { grid-column: 2; }
+/* the buttons move beside the board once there is room */
+@media (min-width: 700px) {
+  .arena { display: flex; align-items: center; justify-content: center; gap: 36px; }
+  .arena .trail { flex: 0 1 390px; min-width: 0; margin: 0; }
+  .arena .dpad { flex: none; margin: 0; }
+}
+.dpad .up { grid-area: 1 / 2; }
+.dpad .left { grid-area: 2 / 1; }
+.dpad .right { grid-area: 2 / 3; }
+.dpad .down { grid-area: 3 / 2; }
+.dpad .middle { grid-area: 2 / 2; }
 button.round { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 52px; min-height: 52px; padding: 0; border-radius: 50%; }
 button.round .i { width: 24px; height: 24px; }
 .dpad .up .i { transform: rotate(180deg); }
@@ -228,7 +246,12 @@ dialog { width: min(440px, calc(100vw - 40px)); max-height: calc(100dvh - 40px);
 
 /* exam countdown: a ticket taped into a scrapbook */
 /* a middle size: up to 500px, and a touch wider than the column on phones */
-.ticket { width: min(500px, calc(100% + 24px)); margin: 0 0 56px 50%; transform: translateX(-50%); }
+.ticket { width: min(500px, calc(100% + 24px)); margin: 0 0 56px 50%; transform: translateX(-50%); touch-action: pan-y; }
+.pager { display: flex; align-items: center; justify-content: center; gap: 16px; margin: -40px 0 56px; font-weight: 700; color: var(--wine); }
+.pager button.round { width: 40px; min-height: 40px; }
+.pager .i { stroke-width: 2.3; }
+.pager .prev .i { transform: rotate(90deg); }
+.pager .next .i { transform: rotate(-90deg); }
 /* the to-do form and your list sit side by side once there is room */
 .pair { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 56px; align-items: start; }
 @media (min-width: 700px) { .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 960px; margin-inline: auto; } }

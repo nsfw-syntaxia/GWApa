@@ -4,11 +4,14 @@ import type { Deck, Flashcard } from "../study/model";
 import { store } from "../study/store";
 import type { App } from "./context";
 import { confirmDialog } from "./dialog";
-import { h, icon } from "./dom";
+import { h, icon, iconButton } from "./dom";
+import { sticker } from "./stickers";
 
 let open: Deck | null = null;
 let queue: Flashcard[] = [];
 let flipped = false;
+/** The round being studied; each card is asked once so the score means something. */
+let round: { total: number; right: number; missed: Flashcard[] } | null = null;
 
 export function cardsView(app: App): Node[] {
   if (open && !store.data.decks.includes(open)) open = null;
@@ -30,6 +33,7 @@ function deckList(app: App): Node[] {
             if (!name.value.trim()) return name.focus();
             open = { name: name.value.trim(), cards: [] };
             queue = [];
+            round = null;
             store.data.decks.push(open);
             store.save();
             app.render("card-front");
@@ -45,7 +49,7 @@ function deckList(app: App): Node[] {
             store.data.decks.map((d, i) =>
               h(
                 "button",
-                { type: "button", class: "deck", "data-key": `deck-${i}`, onclick: () => ((open = d), (queue = []), app.render("back")) },
+                { type: "button", class: "deck", "data-key": `deck-${i}`, onclick: () => ((open = d), (queue = []), (round = null), app.render("back")) },
                 h("strong", {}, d.name),
                 h("small", {}, `${d.cards.filter((c) => c.known).length} of ${d.cards.length} known`),
               ),
@@ -60,10 +64,20 @@ function deckView(app: App, deck: Deck): Node[] {
   const front = h("textarea", { "data-key": "card-front", rows: 2, maxlength: 500 });
   const back = h("textarea", { "data-key": "card-back", rows: 2, maxlength: 500 });
   const current = queue[0];
-  const next = (known: boolean) => {
+  const study = (chosen: Flashcard[]) => {
+    queue = shuffle(chosen);
+    round = { total: queue.length, right: 0, missed: [] };
+    flipped = false;
+    app.render("flip");
+  };
+  const next = (right: boolean) => {
     const card = queue.shift()!;
-    card.known = known;
-    if (!known) queue.push(card);
+    card.known = right;
+    if (right) round!.right++;
+    else {
+      card.misses = (card.misses ?? 0) + 1;
+      round!.missed.push(card);
+    }
     flipped = false;
     store.save();
     app.render(queue.length ? "flip" : "study");
@@ -77,43 +91,36 @@ function deckView(app: App, deck: Deck): Node[] {
       h(
         "div",
         { class: "actions center" },
-        h("button", { type: "button", class: "small", "data-key": "back", onclick: () => ((open = null), app.render("deck-name")) }, "All decks"),
-        h(
-          "button",
-          {
-            type: "button",
-            class: "small main",
-            "data-key": "study",
-            disabled: deck.cards.length === 0,
-            onclick: () => ((queue = shuffle(deck.cards)), (flipped = false), app.render("flip")),
+        iconButton("back", "All decks", { "data-key": "back", onclick: () => ((open = null), app.render("deck-name")) }),
+        iconButton("play", "Study this deck", {
+          class: "main",
+          "data-key": "study",
+          disabled: deck.cards.length === 0,
+          onclick: () => study(deck.cards),
+        }),
+        iconButton("trash", "Delete deck", {
+          class: "danger",
+          onclick: async () => {
+            if (!(await confirmDialog("Delete deck?", `"${deck.name}" and its ${deck.cards.length} cards will be removed.`, "Delete deck"))) return;
+            store.data.decks.splice(store.data.decks.indexOf(deck), 1);
+            store.save();
+            app.render("deck-name");
           },
-          "Study this deck",
-        ),
-        h(
-          "button",
-          {
-            type: "button",
-            class: "small danger",
-            onclick: async () => {
-              if (!(await confirmDialog("Delete deck?", `"${deck.name}" and its ${deck.cards.length} cards will be removed.`, "Delete deck"))) return;
-              store.data.decks.splice(store.data.decks.indexOf(deck), 1);
-              store.save();
-              app.render("deck-name");
-            },
-          },
-          "Delete deck",
-        ),
+        }),
       ),
-      current && [
-        flashcard(current),
-        h(
-          "div",
-          { class: "actions center" },
-          h("button", { type: "button", onclick: () => next(false) }, "Again"),
-          h("button", { type: "button", class: "main", onclick: () => next(true) }, "Got it"),
-        ),
-        h("p", { class: "hint" }, `${queue.length} left`),
-      ],
+      current &&
+        round && [
+          h("p", { class: "tally" }, `Card ${round.total - queue.length + 1} of ${round.total} · ${round.right} right · ${round.missed.length} missed`),
+          flashcard(current),
+          h(
+            "div",
+            { class: "actions center" },
+            iconButton("cross", "Missed it", { onclick: () => next(false) }),
+            iconButton("check", "Got it", { onclick: () => next(true) }),
+          ),
+          h("p", { class: "hint" }, "Flip the card, then mark whether you got it."),
+        ],
+      !current && round && results(round, study, deck),
     ),
     h(
       "section",
@@ -141,7 +148,7 @@ function deckView(app: App, deck: Deck): Node[] {
           h(
             "li",
             {},
-            h("span", {}, h("strong", {}, c.front), h("small", {}, c.back)),
+            h("span", {}, h("strong", {}, c.front), h("small", {}, c.back), c.misses ? h("small", { class: "misses" }, `missed ${c.misses} ${c.misses === 1 ? "time" : "times"}`) : null),
             h(
               "button",
               {
@@ -150,7 +157,9 @@ function deckView(app: App, deck: Deck): Node[] {
                 "aria-label": `Delete card: ${c.front}`,
                 onclick: () => {
                   deck.cards.splice(deck.cards.indexOf(c), 1);
+                  if (round && queue.includes(c)) round.total--;
                   queue = queue.filter((q) => q !== c);
+                  if (round) round.missed = round.missed.filter((q) => q !== c);
                   store.save();
                   app.render("card-front");
                 },
@@ -162,6 +171,30 @@ function deckView(app: App, deck: Deck): Node[] {
       ),
     ),
   ];
+}
+
+/** The score, and the questions worth another look. */
+function results(done: NonNullable<typeof round>, study: (chosen: Flashcard[]) => void, deck: Deck): HTMLElement | null {
+  const asked = done.right + done.missed.length;
+  if (!asked) return null;
+  const share = done.right / asked;
+  const cheer = share === 1 ? "Perfect. Beauty and brains." : share >= 0.7 ? "So close. A quick review and you have it." : "Keep going. These ones need a little more love.";
+  return h(
+    "div",
+    { class: "results", role: "status" },
+    h("div", { class: "medal" }, h("b", {}, `${done.right}/${asked}`), h("small", {}, "correct"), sticker("daisy")),
+    h("p", { class: "cheer" }, cheer),
+    done.missed.length > 0 && [
+      h("h3", {}, "Study these more"),
+      h("ul", { class: "review" }, done.missed.map((c) => h("li", {}, h("strong", {}, c.front), h("small", {}, c.back)))),
+    ],
+    h(
+      "div",
+      { class: "actions center" },
+      done.missed.length > 0 && h("button", { type: "button", class: "main", onclick: () => study(done.missed) }, "Review missed"),
+      h("button", { type: "button", onclick: () => study(deck.cards) }, "Study all again"),
+    ),
+  );
 }
 
 /** Two faces on one card, turned over in place so the flip can be seen. */
