@@ -1,0 +1,197 @@
+{
+  "target": 4.6,
+  "pass": 60,
+  "terms": [
+    {
+      "name": "AY 2030-2031 · 1st Semester",
+      "subjects": [
+        {
+          "code": "DEMO101",
+          "desc": "Intro to Sample Studies",
+          "units": 3,
+          "mid": "4.5",
+          "final": "4.6",
+          "excl": false,
+          "goal": 4.5
+        },
+        {
+          "code": "DEMO102",
+          "desc": "Made-up Mathematics",
+          "units": 3,
+          "mid": "4.2",
+          "final": "4.4",
+          "excl": false,
+          "goal": 4.5
+        },
+        {
+          "code": "DEMO103",
+          "desc": "Pretend Physics Laboratory",
+          "units": 1,
+          "mid": "4.7",
+          "final": "4.8",
+          "excl": false,
+          "goal": 4.5
+        },
+        {
+          "code": "NSTP1",
+          "desc": "Sample service program",
+          "units": 3,
+          "mid": "5.0",
+          "final": "5.0",
+          "excl": true,
+          "goal": 4.5
+        }
+      ]
+    },
+    {
+      "name": "AY 2030-2031 · 2nd Semester",
+      "subjects": [
+        {
+          "code": "DEMO201",
+          "desc": "Imaginary Programming",
+          "units": 3,
+          "mid": "4.6",
+          "final": "4.8",
+          "excl": false,
+          "goal": 4.5
+        },
+        {
+          "code": "DEMO202",
+          "desc": "Example Electronics",
+          "units": 3,
+          "mid": "4.4",
+          "final": "4.5",
+          "excl": false,
+          "goal": 4.5
+        },
+        {
+          "code": "DEMO203",
+          "desc": "Placeholder Writing",
+          "units": 3,
+          "mid": "4.8",
+          "final": "4.9",
+          "excl": false,
+          "goal": 4.5
+        },
+        {
+          "code": "DEMO204",
+          "desc": "Practice Data Structures",
+          "units": 3,
+          "mid": "",
+          "final": "",
+          "excl": false,
+          "goal": 4.6,
+          "scheme": {
+            "mw": 50,
+            "mid": [
+              {
+                "name": "Formative",
+                "w": 40,
+                "scores": [
+                  {
+                    "name": "Quiz 1",
+                    "got": 18,
+                    "of": 20
+                  },
+                  {
+                    "name": "Quiz 2",
+                    "got": 27,
+                    "of": 30
+                  }
+                ]
+              },
+              {
+                "name": "Prelim exam",
+                "w": 25,
+                "scores": [
+                  {
+                    "name": "Prelim",
+                    "got": 44,
+                    "of": 50
+                  }
+                ]
+              },
+              {
+                "name": "Midterm exam",
+                "w": 35,
+                "scores": [
+                  {
+                    "name": "Midterm",
+                    "got": 52,
+                    "of": 60
+                  }
+                ]
+              }
+            ],
+            "fin": [
+              {
+                "name": "Formative",
+                "w": 15,
+                "scores": [
+                  {
+                    "name": "Quiz 3",
+                    "got": 19,
+                    "of": 20
+                  }
+                ]
+              },
+              {
+                "name": "Prefinal exam",
+                "w": 15,
+                "scores": []
+              },
+              {
+                "name": "Final exam",
+                "w": 20,
+                "scores": []
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "extras": {
+    "todos": [
+      {
+        "text": "Data Structures midterm",
+        "due": "2027-01-11",
+        "done": false,
+        "exam": true
+      },
+      {
+        "text": "Finish lab report",
+        "due": "2027-01-04",
+        "done": false
+      },
+      {
+        "text": "Read chapter 3",
+        "due": "2026-12-28",
+        "done": true
+      }
+    ],
+    "classes": [
+      {
+        "code": "DEMO201",
+        "room": "Room 101",
+        "day": 0,
+        "start": "08:00",
+        "end": "09:30"
+      },
+      {
+        "code": "DEMO202",
+        "room": "Lab 2",
+        "day": 1,
+        "start": "10:00",
+        "end": "12:00"
+      },
+      {
+        "code": "DEMO204",
+        "room": "Room 305",
+        "day": 3,
+        "start": "13:00",
+        "end": "14:30"
+      }
+    ]
+  }
+}
