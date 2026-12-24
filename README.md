@@ -25,7 +25,7 @@
 - **grades:** records per semester, cumulative GWA, honors range, and the average you still need
 - **finals calculator:** what you need on the rest of your finals to reach your goal
 - **honors planner:** what-if grades, GWA trend and honors reminders
-- **study space:** teacup pomodoro, to-dos with an exam ticket countdown, class schedule, flashcards, a record player with six cozy sounds, sticker book
+- **study space:** teacup pomodoro, to-dos with scrapbook exam tickets that count down, class schedule, flashcards with shuffle, scoring and a review list, a record player with six cozy sounds, sticker book
 - **games:** sticker match, bunny's picnic, ribbon trail, tea party sudoku
 - **yours:** change colors and background, install it, export and import backups
 

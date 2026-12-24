@@ -168,6 +168,12 @@
         "text": "Read chapter 3",
         "due": "2026-12-28",
         "done": true
+      },
+      {
+        "text": "Electronics quiz",
+        "due": "2027-01-20",
+        "done": false,
+        "exam": true
       }
     ],
     "classes": [
