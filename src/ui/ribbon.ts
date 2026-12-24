@@ -54,7 +54,7 @@ export function ribbonView(app: App): Node[] {
     "play",
     "Start",
     {
-      class: "main",
+      class: "main middle",
       onclick: () => {
         stop();
         state = newSnake(11);
@@ -91,9 +91,12 @@ export function ribbonView(app: App): Node[] {
       { class: "card center-text" },
       h("h2", {}, "Ribbon trail"),
       status,
-      canvas,
-      h("div", { class: "dpad" }, pad("up", "Up"), pad("left", "Left"), pad("right", "Right"), pad("down", "Down")),
-      h("div", { class: "actions center" }, start),
+      h(
+        "div",
+        { class: "arena" },
+        canvas,
+        h("div", { class: "dpad" }, pad("up", "Up"), pad("left", "Left"), start, pad("right", "Right"), pad("down", "Down")),
+      ),
       h("p", { class: "hint" }, "Every pearl makes your ribbon longer."),
     ),
   ];
