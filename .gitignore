@@ -1,0 +1,8 @@
+node_modules/
+dist/
+
+# Personal backups: they hold real grades, never commit them
+gwapa*.json
+GWApa*.json
+
+.claude/settings.local.json*
