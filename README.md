@@ -1,8 +1,20 @@
+<div align="center">
+
 # **GWApa** .ᐟ 𐙚 ⋆.˚ ᡣ𐭩
 
-> `꒰ᐢ. .ᐢ꒱` a coquette grade tracker with a little study space and games. built with **TypeScript**, **Vite** and plain **CSS**. no framework, no backend, works offline.
+### *beauty **and** brains, obviously.*
 
-**[open gwapa ⊹₊ ⋆](https://nsfw-syntaxia.github.io/GWApa/)**
+`gwapa` is bisaya for pretty. look closer, there's a **GWA** in it ⊹₊ ⋆
+
+*˚₊‧ pretty face, prettier GWA ‧₊˚*
+
+**[enter your acad baddie era ⊹₊ ⋆](https://nsfw-syntaxia.github.io/GWApa/)**
+
+</div>
+
+---
+
+> `꒰ᐢ. .ᐢ꒱` a coquette grade tracker with a little study space and games. built with **TypeScript**, **Vite** and plain **CSS**. no framework, no backend, works offline.
 
 ![gwapa on desktop](docs/screenshots/home.png)
 
@@ -30,7 +42,22 @@
 <tr>
 <td width="33%" valign="top"><img src="docs/screenshots/todo.png" alt="to-dos and exam ticket"><br><b>exam ticket</b> <code>🍒</code></td>
 <td width="33%" valign="top"><img src="docs/screenshots/sounds.png" alt="record player"><br><b>record player</b> <code>🐰</code></td>
-<td width="33%" valign="top"><img src="docs/screenshots/play.png" alt="games"><br><b>games</b> <code>🧸</code></td>
+<td width="33%" valign="top"><img src="docs/screenshots/play.png" alt="games"><br><b>tea party sudoku</b> <code>🧸</code></td>
+</tr>
+<tr>
+<td width="33%" valign="top"><img src="docs/screenshots/timer.png" alt="teacup pomodoro"><br><b>teacup pomodoro</b> <code>🫖</code></td>
+<td width="33%" valign="top"><img src="docs/screenshots/schedule.png" alt="class schedule"><br><b>class schedule</b> <code>🗓️</code></td>
+<td width="33%" valign="top"><img src="docs/screenshots/flashcards.png" alt="flashcards"><br><b>flashcards</b> <code>💌</code></td>
+</tr>
+<tr>
+<td width="33%" valign="top"><img src="docs/screenshots/stickers.png" alt="sticker book"><br><b>sticker book</b> <code>🌼</code></td>
+<td width="33%" valign="top"><img src="docs/screenshots/match.png" alt="sticker match"><br><b>sticker match</b> <code>🍓</code></td>
+<td width="33%" valign="top"><img src="docs/screenshots/picnic.png" alt="bunny's picnic"><br><b>bunny's picnic</b> <code>🧺</code></td>
+</tr>
+<tr>
+<td width="33%" valign="top"><img src="docs/screenshots/ribbon.png" alt="ribbon trail"><br><b>ribbon trail</b> <code>🎀</code></td>
+<td width="33%" valign="top"><img src="docs/screenshots/colors.png" alt="color and background picker"><br><b>make it yours</b> <code>🎨</code></td>
+<td width="33%" valign="top"><img src="docs/screenshots/backup.png" alt="backup screen"><br><b>backup</b> <code>✉️</code></td>
 </tr>
 </table>
 
