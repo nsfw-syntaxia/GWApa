@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbeaef">
+  <title>GWApa</title>
+  <link rel="manifest" href="%BASE_URL%manifest.webmanifest">
+  <link rel="apple-touch-icon" href="%BASE_URL%icons/apple-touch-icon.png">
+  <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <button type="button" id="colors" aria-label="Change colours"><span></span></button>
+      <svg class="bow" viewBox="0 0 160 94" aria-hidden="true" focusable="false"><defs><linearGradient id="satin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--satin-light)"/><stop offset=".45" style="stop-color:var(--satin)"/><stop offset="1" style="stop-color:var(--satin-deep)"/></linearGradient></defs><g fill="url(#satin)"><path fill-rule="evenodd" d="M77 30C60 12 31 3 21 14c-10 12 14 29 56 21zM68 30C55 18 35 12 29 19c-5 7 14 17 39 13z"/><g transform="matrix(-1 0 0 1 160 0)"><path fill-rule="evenodd" d="M77 30C60 12 31 3 21 14c-10 12 14 29 56 21zM68 30C55 18 35 12 29 19c-5 7 14 17 39 13z"/></g><path d="M76 35C70 52 57 62 48 86l9-5 5 9c3-24 15-37 21-53z"/><path d="M84 35c5 18 19 28 27 49l-9-4-6 8c-1-23-14-37-19-51z"/><rect x="73" y="25" width="14" height="15" rx="6"/></g></svg>
+      <h1>gwapa</h1>
+      <p class="tag"><span>pretty grades, pretty plans</span></p>
+    </header>
+    <p id="notice" class="notice" role="alert" hidden></p>
+    <div id="reminder" class="reminder" role="status" hidden>
+      <span>You have changes that haven't been backed up in a few days.</span>
+      <button type="button" class="small main" id="remind-export">Export now</button>
+      <button type="button" class="small" id="remind-later">Later</button>
+    </div>
+    <div id="tabs" class="tabs" role="tablist" aria-label="Sections"></div>
+    <main id="app" role="tabpanel" tabindex="-1"></main>
+    <div id="shelf" aria-hidden="true"></div>
+    <footer>Saved only in this browser. Export a backup often.</footer>
+  </div>
+  <noscript>GWApa needs JavaScript.</noscript>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
