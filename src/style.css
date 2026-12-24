@@ -250,9 +250,6 @@ dialog .actions { justify-content: center; }
   .score input:first-child { grid-column: 1 / -1; }
   .targets span { font-size: 12.5px; }
 }
-@media (max-width: 480px) {
-  dialog { margin-bottom: 10px; }
-}
 
 /* ---------- desktop ---------- */
 @media (min-width: 900px) {
